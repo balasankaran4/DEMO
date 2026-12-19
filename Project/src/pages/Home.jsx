@@ -21,6 +21,7 @@ import SectionTitle from '../components/SectionTitle';
 import DemoBadge from '../components/DemoBadge';
 import Timeline from '../components/Timeline';
 import ImageGallery from '../components/ImageGallery';
+import heroVideo from '../assets/WhatsApp Video 2026-12-19 at 7.38.39 PM.mp4';
 
 export default function Home() {
   const { t, lang } = useLanguage();
@@ -63,10 +64,16 @@ export default function Home() {
           style={{ y: heroY, scale: heroScale }}
           className="absolute inset-0"
         >
-          <img
-            src={heroImg.src}
-            alt={t(heroImg.alt)}
-            className="h-full w-full object-cover brightness-105"
+          <video
+            src={heroVideo}
+            poster={heroImg.src}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            aria-label={lang === 'ta' ? 'திருச்செங்கோடு கோயில் பின்னணி வீடியோ' : 'Tiruchengode temple background video'}
+            className="h-full w-full object-cover"
           />
           {/* 18-32% transparent warm brown gradient so the sunlit temple shines */}
           <div className="absolute inset-0 bg-[#382820]/18" />
