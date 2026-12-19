@@ -1,6 +1,5 @@
-import { useRef } from 'react';
 import { Link, useOutletContext } from 'react-router-dom';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion } from 'framer-motion';
 import {
   ArrowRight,
   BookOpen,
@@ -27,23 +26,8 @@ export default function Home() {
   const { t, lang } = useLanguage();
   const { openSources } = useOutletContext();
 
-  const heroRef = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: heroRef,
-    offset: ['start start', 'end start'],
-  });
-  const heroY = useTransform(scrollYProgress, [0, 1], ['0%', '18%']);
-  const heroScale = useTransform(scrollYProgress, [0, 1], [1.02, 1.1]);
-
   const heroImg = getImage(homeData.hero.imageKey);
-  const corridorImg = getImage('stoneCorridor');
   const lampsImg = getImage('sanctumLamps');
-  const hillImg = getImage('hillSteps');
-  const inscriptionImg = getImage('inscriptionStone');
-  const manuscriptImg = getImage('palmManuscript');
-  const pillarBgImg = getImage('pillarDetail');
-  const cityImg = getImage('templeCity');
-  const libraryImg = getImage('archivalLibrary');
 
   const featuredStories = storiesData.stories.filter((s) =>
     homeData.featuredStories.storyIds.includes(s.contentId)
@@ -54,32 +38,26 @@ export default function Home() {
   const discoverPanels = homeData.exploreCards.items.slice(0, 4);
 
   return (
-    <div className="bg-[#F5F0E5] text-[#382820]">
+    <div className="relative isolate text-[#382820]">
+      <video
+        src={heroVideo}
+        poster={heroImg.src}
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="auto"
+        aria-label={lang === 'ta' ? 'திருச்செங்கோடு கோயில் பின்னணி வீடியோ' : 'Tiruchengode temple fixed background video'}
+        className="fixed inset-0 z-0 h-full w-full object-cover"
+      />
+      <div className="pointer-events-none fixed inset-0 z-[1] bg-[#382820]/22" />
+
       {/* STYLE A: FULL-VIEWPORT GOLDEN HERITAGE HERO */}
       <section
-        ref={heroRef}
-        className="relative flex min-h-screen items-center overflow-hidden pt-20"
+        className="relative z-10 flex min-h-screen items-center overflow-hidden pt-20"
       >
-        <motion.div
-          style={{ y: heroY, scale: heroScale }}
-          className="absolute inset-0"
-        >
-          <video
-            src={heroVideo}
-            poster={heroImg.src}
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="auto"
-            aria-label={lang === 'ta' ? 'திருச்செங்கோடு கோயில் பின்னணி வீடியோ' : 'Tiruchengode temple background video'}
-            className="h-full w-full object-cover"
-          />
-          {/* 18-32% transparent warm brown gradient so the sunlit temple shines */}
-          <div className="absolute inset-0 bg-[#382820]/18" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#382820]/62 via-[#382820]/25 to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#382820]/50 via-transparent to-transparent" />
-        </motion.div>
+        <div className="absolute inset-0 bg-gradient-to-r from-[#382820]/62 via-[#382820]/25 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#382820]/50 via-transparent to-transparent" />
 
         <div className="pointer-events-none absolute inset-6 border border-[#F5F0E5]/30 hidden md:block" />
 
@@ -161,18 +139,8 @@ export default function Home() {
       {/* STYLE B: HERITAGE INTRODUCTION — Translucent Editorial Panel over Full-Width Stone Corridor */}
       <section
         id="heritage-intro"
-        className="relative overflow-hidden border-t border-[#B9954B]/50 py-24 sm:py-32"
+        className="relative z-10 overflow-hidden border-t border-[#B9954B]/50 bg-[#382820]/18 py-24 backdrop-blur-[2px] sm:py-32"
       >
-        <div className="absolute inset-0">
-          <img
-            src={corridorImg.src}
-            alt={t(corridorImg.alt)}
-            className="h-full w-full object-cover brightness-105"
-            loading="lazy"
-          />
-          <div className="absolute inset-0 bg-[#382820]/25" />
-        </div>
-
         <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <motion.div
             initial={{ opacity: 0, x: -20 }}
@@ -246,17 +214,7 @@ export default function Home() {
       </section>
 
       {/* STYLE A/C: DISCOVER THE TEMPLE — Large Photographic Panels over Full-Width Hill Steps */}
-      <section className="relative overflow-hidden border-t border-[#B9954B]/50 py-20 sm:py-28">
-        <div className="absolute inset-0">
-          <img
-            src={hillImg.src}
-            alt={t(hillImg.alt)}
-            className="h-full w-full object-cover brightness-105"
-            loading="lazy"
-          />
-          <div className="absolute inset-0 bg-[#382820]/32" />
-        </div>
-
+      <section className="relative z-10 overflow-hidden border-t border-[#B9954B]/50 bg-[#382820]/32 py-20 backdrop-blur-[2px] sm:py-28">
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionTitle
             light
@@ -320,17 +278,7 @@ export default function Home() {
       </section>
 
       {/* STYLE C: HISTORICAL JOURNEY — Translucent Timeline over Visible Stone Inscriptions */}
-      <section className="relative overflow-hidden border-t border-[#B9954B]/50 py-24 sm:py-28">
-        <div className="absolute inset-0">
-          <img
-            src={inscriptionImg.src}
-            alt={t(inscriptionImg.alt)}
-            className="h-full w-full object-cover brightness-105"
-            loading="lazy"
-          />
-          <div className="absolute inset-0 bg-[#382820]/30" />
-        </div>
-
+      <section className="relative z-10 overflow-hidden border-t border-[#B9954B]/50 bg-[#382820]/38 py-24 backdrop-blur-[2px] sm:py-28">
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
             <SectionTitle
@@ -358,17 +306,7 @@ export default function Home() {
       </section>
 
       {/* STYLE C: STORIES — Magazine Editorial Spread over Visible Palm-Leaf Manuscripts */}
-      <section className="relative overflow-hidden border-t border-[#B9954B]/50 py-24 sm:py-28">
-        <div className="absolute inset-0">
-          <img
-            src={manuscriptImg.src}
-            alt={t(manuscriptImg.alt)}
-            className="h-full w-full object-cover brightness-105"
-            loading="lazy"
-          />
-          <div className="absolute inset-0 bg-[#382820]/32" />
-        </div>
-
+      <section className="relative z-10 overflow-hidden border-t border-[#B9954B]/50 bg-[#382820]/28 py-24 backdrop-blur-[2px] sm:py-28">
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-12 flex flex-wrap items-end justify-between gap-4">
             <SectionTitle
@@ -478,17 +416,7 @@ export default function Home() {
       </section>
 
       {/* STYLE A: ARCHITECTURE — Visual Gallery over Subtle Stone Detail Backdrop */}
-      <section className="relative overflow-hidden border-t border-[#B9954B]/50 py-20 sm:py-24">
-        <div className="absolute inset-0">
-          <img
-            src={pillarBgImg.src}
-            alt={t(pillarBgImg.alt)}
-            className="h-full w-full object-cover brightness-105"
-            loading="lazy"
-          />
-          <div className="absolute inset-0 bg-[#382820]/35" />
-        </div>
-
+      <section className="relative z-10 overflow-hidden border-t border-[#B9954B]/50 bg-[#382820]/38 py-20 backdrop-blur-[2px] sm:py-24">
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mb-10">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <SectionTitle
@@ -524,13 +452,7 @@ export default function Home() {
       </section>
 
       {/* STYLE A: TEMPLE CITY — Full-Bleed Panoramic View with Floating Ivory Typography */}
-      <section className="relative flex min-h-[72vh] items-center overflow-hidden border-t border-[#B9954B]/50">
-        <img
-          src={cityImg.src}
-          alt={t(cityImg.alt)}
-          className="absolute inset-0 h-full w-full object-cover brightness-105"
-          loading="lazy"
-        />
+      <section className="relative z-10 flex min-h-[72vh] items-center overflow-hidden border-t border-[#B9954B]/50 bg-[#382820]/42 backdrop-blur-[2px]">
         <div className="absolute inset-0 bg-gradient-to-r from-[#382820]/72 via-[#382820]/30 to-transparent" />
         <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
           <div className="max-w-2xl border-l-2 border-[#B9954B] pl-6 sm:pl-8">
@@ -571,17 +493,7 @@ export default function Home() {
       </section>
 
       {/* STYLE C: SOURCES — Translucent Archival Glass over Full-Width Library Desk */}
-      <section className="relative overflow-hidden border-t border-[#B9954B]/50 py-24 sm:py-28">
-        <div className="absolute inset-0">
-          <img
-            src={libraryImg.src}
-            alt={t(libraryImg.alt)}
-            className="h-full w-full object-cover brightness-105"
-            loading="lazy"
-          />
-          <div className="absolute inset-0 bg-[#382820]/25" />
-        </div>
-
+      <section className="relative z-10 overflow-hidden border-t border-[#B9954B]/50 bg-[#382820]/20 py-24 backdrop-blur-[2px] sm:py-28">
         <div className="relative z-10 mx-auto max-w-3xl border border-[#B9954B] bg-[#F5F0E5]/84 px-6 py-12 text-center shadow-2xl backdrop-blur-md sm:px-12">
           <SectionTitle
             align="center"
