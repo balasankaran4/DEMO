@@ -35,7 +35,7 @@ export default function Navbar() {
         {/* Brand */}
         <Link
           to="/"
-          className="group flex items-center gap-3 focus:outline-none"
+          className="group flex items-center gap-3"
         >
           <div className="flex h-10 w-10 shrink-0 items-center justify-center border border-[#B9954B] bg-[#702B27] text-[#FFFDF7] transition-colors group-hover:bg-[#30241D]">
             <Landmark className="h-5 w-5 text-[#E9DDC8]" aria-hidden="true" />
@@ -69,7 +69,7 @@ export default function Navbar() {
               to={item.path}
               end={item.path === '/'}
               className={({ isActive }) =>
-                `relative px-3.5 py-2 text-xs font-semibold tracking-wide transition-colors whitespace-nowrap ${
+                `relative px-3.5 py-2 text-sm font-semibold tracking-wide transition-colors whitespace-nowrap ${
                   isActive
                     ? 'text-[#702B27]'
                     : 'text-[#30241D]/85 hover:text-[#702B27]'
@@ -77,7 +77,7 @@ export default function Navbar() {
               }
             >
               {({ isActive }) => (
-                <>
+                <span>
                   <span>{t(item.label)}</span>
                   {isActive && (
                     <motion.span
@@ -85,7 +85,7 @@ export default function Navbar() {
                       className="absolute right-3.5 bottom-0 left-3.5 h-[2px] bg-[#B9954B]"
                     />
                   )}
-                </>
+                </span>
               )}
             </NavLink>
           ))}

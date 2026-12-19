@@ -31,7 +31,7 @@ export default function Highlights() {
   const splitBackdropImg = getImage('stoneCorridor');
 
   return (
-    <div className="bg-[#382820] text-[#382820]">
+    <div className="bg-[#F5F0E5] text-[#382820]">
       {/* STYLE A: Highlights Hero */}
       <Hero
         eyebrow={t(highlightsData.pageMeta.eyebrow)}

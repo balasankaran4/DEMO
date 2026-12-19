@@ -82,7 +82,7 @@ export default function Sources() {
   const modalBgImg = getImage('archivalLibrary');
 
   return (
-    <div className="bg-[#382820] text-[#382820]">
+    <div className="bg-[#F5F0E5] text-[#382820]">
       {/* STYLE A: Archival Library Hero */}
       <Hero
         eyebrow={
@@ -123,7 +123,7 @@ export default function Sources() {
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder={t(sourcesData.pageMeta.searchPlaceholder)}
                   aria-label={t(sourcesData.pageMeta.searchPlaceholder)}
-                  className="w-full border border-[#B9954B]/60 bg-[#F5F0E5]/95 py-3 pr-4 pl-10 text-sm text-[#382820] placeholder:text-[#382820]/60 focus:border-[#702B27] focus:outline-none"
+                  className="w-full border border-[#B9954B]/60 bg-[#F5F0E5]/95 py-3 pr-4 pl-10 text-sm text-[#382820] placeholder:text-[#382820]/60 focus:border-[#702B27]"
                 />
               </div>
 

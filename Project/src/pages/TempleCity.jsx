@@ -9,7 +9,6 @@ import navData from '../data/navigation.json';
 import Hero from '../components/Hero';
 import SectionTitle from '../components/SectionTitle';
 import DemoBadge from '../components/DemoBadge';
-import ReadingProgress from '../components/ReadingProgress';
 
 export default function TempleCity() {
   const { t, lang } = useLanguage();
@@ -28,9 +27,7 @@ export default function TempleCity() {
   const splitBgImg = getImage('hillSteps');
 
   return (
-    <div className="bg-[#382820] text-[#382820]">
-      <ReadingProgress />
-
+    <div className="bg-[#F5F0E5] text-[#382820]">
       {/* STYLE A: Panoramic City Hero */}
       <Hero
         eyebrow={t(templeCityData.pageMeta.eyebrow)}

@@ -28,7 +28,7 @@ export default function Hero({
   return (
     <section
       ref={heroRef}
-      className="relative flex min-h-[82vh] items-end overflow-hidden border-b border-[#B9954B]/60 bg-[#382820] pt-24"
+      className="relative flex min-h-[72svh] items-end overflow-hidden border-b border-[#B9954B]/60 bg-[#382820] pt-24 sm:min-h-[78svh]"
     >
       {/* Full-Width Daylight Photograph with 15-35% Warm Brown Tint */}
       <motion.div style={{ y }} className="absolute inset-0">
@@ -60,7 +60,7 @@ export default function Hero({
             </div>
           )}
 
-          <h1 className="font-serif-display text-4xl font-bold tracking-tight text-[#F5F0E5] drop-shadow-md sm:text-5xl lg:text-6xl">
+          <h1 className="max-w-[18ch] font-serif-display text-4xl font-bold leading-tight tracking-tight text-[#F5F0E5] drop-shadow-md sm:text-5xl lg:text-6xl">
             {title}
           </h1>
 

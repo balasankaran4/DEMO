@@ -19,7 +19,6 @@ import Hero from '../components/Hero';
 import SectionTitle from '../components/SectionTitle';
 import Timeline from '../components/Timeline';
 import DemoBadge from '../components/DemoBadge';
-import ReadingProgress from '../components/ReadingProgress';
 
 function EditorialChapter({
   block,
@@ -198,9 +197,7 @@ export default function History() {
   const chapterBackdrops = ['mandapamPillars', 'templeTank', 'pillarDetail'];
 
   return (
-    <div className="bg-[#382820] text-[#382820]">
-      <ReadingProgress />
-
+    <div className="bg-[#F5F0E5] text-[#382820]">
       {/* STYLE A: Full-Width Historical Hero */}
       <Hero
         eyebrow={t(historyData.hero.eyebrow)}

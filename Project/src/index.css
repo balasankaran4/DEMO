@@ -3,18 +3,19 @@
 @layer base {
   :root {
     --color-ivory: #F5F0E5;
-    --color-sandstone: #E9DDC8;
+    --color-sandstone: #D9C5A3;
     --color-cream: #FFFDF7;
     --color-maroon: #702B27;
     --color-gold: #B9954B;
-    --color-brown: #30241D;
+    --color-brown: #382820;
     --color-charcoal: #51473D;
     --color-border-gold: #D4C19A;
   }
 
   html {
     scroll-behavior: smooth;
-    background-color: #F5F0E5;
+    scroll-padding-top: 6rem;
+    background-color: var(--color-ivory);
     color: #51473D;
   }
 
@@ -22,18 +23,20 @@
     font-family: 'Inter', 'Noto Sans Tamil', sans-serif;
     line-height: 1.75;
     overflow-x: hidden;
-    background-color: #F5F0E5;
+    background-color: var(--color-ivory);
     color: #51473D;
+    font-size: 1rem;
+    text-rendering: optimizeLegibility;
   }
 
   h1, h2, h3, h4, .font-serif-display {
     font-family: 'Playfair Display', 'Noto Serif Tamil', serif;
+    line-height: 1.2;
   }
 
-  /* Ensure Tamil rendering never breaks ligatures with wide letter-spacing */
   .lang-ta body {
     font-family: 'Noto Sans Tamil', 'Inter', sans-serif;
-    line-height: 1.9;
+    line-height: 2;
   }
 
   .lang-ta h1,
@@ -43,11 +46,34 @@
   .lang-ta .font-serif-display,
   .font-tamil-serif {
     font-family: 'Noto Serif Tamil', 'Playfair Display', serif;
-    line-height: 1.48;
+    line-height: 1.55;
   }
 
-  .lang-ta *:not(.font-mono) {
-    letter-spacing: 0.01em !important;
+  .lang-ta main .text-base.leading-relaxed {
+    line-height: 2;
+  }
+
+  main .text-base.leading-relaxed {
+    max-width: 70ch;
+    font-size: 1.125rem;
+    line-height: 1.85;
+  }
+
+  main .text-sm.leading-relaxed {
+    max-width: 72ch;
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+
+  :where(button, a, input, canvas[tabindex]):focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 }
 
@@ -58,7 +84,7 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #E9DDC8;
+  background: #D9C5A3;
 }
 
 ::-webkit-scrollbar-thumb {

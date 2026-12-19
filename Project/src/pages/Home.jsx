@@ -53,7 +53,7 @@ export default function Home() {
   const discoverPanels = homeData.exploreCards.items.slice(0, 4);
 
   return (
-    <div className="bg-[#382820] text-[#382820]">
+    <div className="bg-[#F5F0E5] text-[#382820]">
       {/* STYLE A: FULL-VIEWPORT GOLDEN HERITAGE HERO */}
       <section
         ref={heroRef}

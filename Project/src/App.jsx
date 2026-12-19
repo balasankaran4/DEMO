@@ -1,14 +1,16 @@
+import { lazy } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
 import { LanguageProvider } from './context/LanguageContext';
 import MainLayout from './layouts/MainLayout';
-import Home from './pages/Home';
-import History from './pages/History';
-import Stories from './pages/Stories';
-import Architecture from './pages/Architecture';
-import Highlights from './pages/Highlights';
-import TempleCity from './pages/TempleCity';
-import Sources from './pages/Sources';
+
+const Home = lazy(() => import('./pages/Home'));
+const History = lazy(() => import('./pages/History'));
+const Stories = lazy(() => import('./pages/Stories'));
+const Architecture = lazy(() => import('./pages/Architecture'));
+const Highlights = lazy(() => import('./pages/Highlights'));
+const TempleCity = lazy(() => import('./pages/TempleCity'));
+const Sources = lazy(() => import('./pages/Sources'));
 
 export default function App() {
   return (

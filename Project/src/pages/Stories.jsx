@@ -15,7 +15,6 @@ import storiesData from '../data/stories.json';
 import navData from '../data/navigation.json';
 import Hero from '../components/Hero';
 import DemoBadge from '../components/DemoBadge';
-import ReadingProgress from '../components/ReadingProgress';
 
 export default function Stories() {
   const { t, lang } = useLanguage();
@@ -73,9 +72,7 @@ export default function Stories() {
   const readerBgImg = getImage('palmManuscript');
 
   return (
-    <div className="bg-[#382820] text-[#382820]">
-      <ReadingProgress />
-
+    <div className="bg-[#F5F0E5] text-[#382820]">
       {/* STYLE A: Story Hero */}
       <Hero
         eyebrow={t(storiesData.pageMeta.eyebrow)}
@@ -352,7 +349,7 @@ export default function Stories() {
                 </p>
               </blockquote>
 
-              <div className="space-y-6 text-base leading-relaxed text-[#382820]/90 sm:text-lg">
+              <div className="reading-copy space-y-6 text-base leading-relaxed text-[#382820]/90 sm:text-lg">
                 {(activeStory.paragraphs[lang] || activeStory.paragraphs.en).map(
                   (para, i) => (
                     <p key={i}>{para}</p>

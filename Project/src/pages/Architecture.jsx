@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { useOutletContext } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { BookOpen, Crosshair, ChevronDown, ChevronUp } from 'lucide-react';
@@ -10,6 +10,8 @@ import Hero from '../components/Hero';
 import SectionTitle from '../components/SectionTitle';
 import DemoBadge from '../components/DemoBadge';
 import ImageGallery from '../components/ImageGallery';
+
+const TempleModel = lazy(() => import('../components/TempleModel'));
 
 const HOTSPOT_POSITIONS = [
   { x: '48%', y: '18%', archId: 'ARCH-DEMO-001' },
@@ -48,7 +50,7 @@ export default function Architecture() {
   };
 
   return (
-    <div className="bg-[#382820] text-[#382820]">
+    <div className="bg-[#F5F0E5] text-[#382820]">
       {/* STYLE A: Architecture Hero */}
       <Hero
         eyebrow={t(architectureData.pageMeta.eyebrow)}
@@ -57,6 +59,28 @@ export default function Architecture() {
         imageKey="gopuramTwilight"
         scrollTargetId="hotspot-explorer"
       />
+
+      <section className="border-b border-[#B9954B]/50 bg-[#F5F0E5] py-16 sm:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <SectionTitle
+            eyebrow={lang === 'ta' ? 'கருத்தியல் 3D காட்சி' : 'Spatial Study'}
+            title={lang === 'ta' ? 'கோயில் அமைப்பைச் சுற்றிப் பாருங்கள்' : 'Explore a Conceptual Temple Model'}
+            subtitle={lang === 'ta'
+              ? 'இது இடவியல் ஆய்வுக்கான விளக்க மாதிரி மட்டுமே; சரிபார்க்கப்பட்ட அளவீடுகள் அல்லது ஆவணப்படுத்தப்பட்ட கட்டிட மறுகட்டமைப்பு அல்ல.'
+              : 'An illustrative spatial study for orientation only—not a measured survey or a verified reconstruction of the temple.'}
+            className="mb-8"
+          />
+          <Suspense
+            fallback={
+              <div className="flex min-h-[340px] items-center justify-center border border-[#B9954B]/60 bg-[#D9C5A3]/30 text-sm text-[#382820]">
+                {lang === 'ta' ? '3D காட்சி ஏற்றப்படுகிறது…' : 'Loading the 3D study…'}
+              </div>
+            }
+          >
+            <TempleModel />
+          </Suspense>
+        </div>
+      </section>
 
       {/* STYLE C: Interactive Architectural Hotspot Explorer over Pillar Craft Backdrop */}
       <section
