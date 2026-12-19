@@ -16,7 +16,7 @@ export default function LanguageSwitcher({ compact = false, dark = false }) {
     >
       {!compact && (
         <Globe
-          className="mx-1.5 h-3.5 w-3.5 text-[#B9954B]"
+          className="mx-1.5 h-3.5 w-3.5 text-[#755600]"
           aria-hidden="true"
         />
       )}

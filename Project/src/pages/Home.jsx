@@ -101,7 +101,7 @@ export default function Home() {
             </h1>
 
             <p className="mt-4 inline-flex items-center gap-2 text-xs font-semibold tracking-[0.2em] uppercase text-[#D9C5A3] drop-shadow-xs sm:text-sm">
-              <MapPin className="h-3.5 w-3.5 text-[#B9954B]" />
+              <MapPin className="h-3.5 w-3.5 text-[#D9C5A3]" />
               <span>{t(homeData.hero.location)}</span>
             </p>
 
@@ -458,7 +458,7 @@ export default function Home() {
                           className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#702B27] hover:text-[#382820]"
                         >
                           <span>{t(navData.ui.readMore)}</span>
-                          <ArrowRight className="h-3.5 w-3.5 text-[#B9954B]" />
+                          <ArrowRight className="h-3.5 w-3.5 text-[#755600]" />
                         </Link>
                       </div>
                     </div>

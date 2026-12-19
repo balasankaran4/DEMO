@@ -46,7 +46,7 @@ export default function Navbar() {
                 {t(navData.brand.code)}
               </span>
               <span className="hidden sm:inline-block h-3 w-[1px] bg-[#B9954B]" />
-              <span className="hidden sm:inline-block text-[10px] font-semibold tracking-[0.14em] uppercase text-[#B9954B]">
+              <span className="hidden sm:inline-block text-[10px] font-semibold tracking-[0.14em] uppercase text-[#755600]">
                 {t(navData.brand.location)}
               </span>
             </div>

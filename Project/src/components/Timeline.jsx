@@ -51,7 +51,7 @@ export default function Timeline({ entries = [], onViewSources }) {
               </div>
               <p
                 className={`mt-1.5 text-[11px] font-semibold ${
-                  isActive ? 'text-[#D9C5A3]' : 'text-[#B9954B]'
+                  isActive ? 'text-[#D9C5A3]' : 'text-[#755600]'
                 }`}
               >
                 {t(entry.periodLabel)}

@@ -343,7 +343,7 @@ export default function Stories() {
               </h2>
 
               <blockquote className="my-8 border-l-4 border-[#B9954B] bg-[#D9C5A3]/40 p-6">
-                <Quote className="mb-2 h-5 w-5 text-[#B9954B]" />
+                <Quote className="mb-2 h-5 w-5 text-[#755600]" />
                 <p className="font-serif-display text-lg italic leading-relaxed text-[#702B27] sm:text-xl">
                   {t(activeStory.pullQuote)}
                 </p>

@@ -175,7 +175,7 @@ export default function TempleCity() {
               <div className="border border-[#B9954B]/70 bg-[#F5F0E5]/88 p-5 shadow-lg backdrop-blur-md">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#702B27]">
-                    <Compass className="h-4 w-4 text-[#B9954B]" />
+                    <Compass className="h-4 w-4 text-[#755600]" />
                     <span>
                       {lang === 'ta'
                         ? 'மலை–நகர நில அமைப்பு (மாதிரி)'
